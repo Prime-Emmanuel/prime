@@ -1,27 +1,32 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
-    title: "Quantum SaaS",
-    category: "Product Design / Fintech",
-    image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1470&auto=format&fit=crop",
-    tags: ["Next.js", "Three.js", "Framer"]
+    slug: "genezi-pmc-sarl",
+    title: "Geneziz Pmc SARL",
+    category: "Website design / Branding",
+    image: "/projects/geneziz.png",
+    tags: ["Html", "Css", "Js"]
   },
   {
+    slug: "nexgen-agency",
     title: "NexGen Agency",
     category: "Creative Branding",
     image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1374&auto=format&fit=crop",
     tags: ["React", "Motion", "UX"]
   },
   {
+    slug: "vortex-hub",
     title: "Vortex Hub",
     category: "Complex Web App",
     image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1470&auto=format&fit=crop",
     tags: ["Node", "Socket.io", "UI"]
   },
-   {
+  {
+    slug: "aura-mobile",
     title: "Aura Mobile",
     category: "iOS Development",
     image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1470&auto=format&fit=crop",
@@ -38,7 +43,7 @@ export default function Projects() {
           whileInView={{ opacity: 1 }}
           className="surtitle"
         >
-          
+          - RECENT PRODUCTIONS -
         </motion.span>
         <h2 className="section-title">
           MY FEATURED <span className="accent">PROJECTS</span>
@@ -53,6 +58,7 @@ export default function Projects() {
 
       <style jsx>{`
         .projects-section {
+          padding-top: 100px;
           padding-bottom: 150px;
         }
         .section-head {
@@ -102,35 +108,41 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: index * 0.15 }}
-      className="project-card"
+      className="project-card-wrapper"
     >
-      <div className="img-holder">
-        <img src={project.image} alt={project.title} className="p-img" />
-        <div className="p-overlay">
-          <div className="p-tags">
-            {project.tags.map(tag => (
-              <span key={tag} className="tag">{tag}</span>
-            ))}
-          </div>
-          <div className="p-view">
-            <span>View Case</span>
-            <ArrowUpRight size={20} />
+      <Link href={`/projects/${project.slug}`} className="project-card">
+        <div className="img-holder">
+          <img src={project.image} alt={project.title} className="p-img" />
+          <div className="p-overlay">
+            <div className="p-tags">
+              {project.tags.map(tag => (
+                <span key={tag} className="tag">{tag}</span>
+              ))}
+            </div>
+            <div className="p-view">
+              <span>View Case Study</span>
+              <ArrowUpRight size={20} />
+            </div>
           </div>
         </div>
-      </div>
-      
-      <div className="p-details">
-        <span className="p-cat">{project.category}</span>
-        <div className="p-title-row">
-          <h3 className="p-title">{project.title}</h3>
-          <div className="p-line"></div>
+        
+        <div className="p-details">
+          <span className="p-cat">{project.category}</span>
+          <div className="p-title-row">
+            <h3 className="p-title">{project.title}</h3>
+            <div className="p-line"></div>
+          </div>
         </div>
-      </div>
+      </Link>
 
       <style jsx>{`
-        .project-card {
-          cursor: pointer;
+        .project-card-wrapper {
           position: relative;
+        }
+        .project-card {
+          display: block;
+          text-decoration: none;
+          cursor: pointer;
         }
         .img-holder {
           position: relative;

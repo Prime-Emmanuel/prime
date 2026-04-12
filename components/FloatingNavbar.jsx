@@ -42,7 +42,7 @@ export default function FloatingNavbar() {
           </div>
 
           <div className="nav-action">
-            <a href="#contact" className="btn-hire">Hire Me</a>
+            <a href="#contact" className="btn-hire">Upgrade Your Business ?</a>
           </div>
         </div>
       </nav>
